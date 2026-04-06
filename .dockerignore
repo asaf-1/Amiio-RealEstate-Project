@@ -1,0 +1,11 @@
+.git
+.gitignore
+.snapshots
+.alpackages
+server.out
+server.err
+test
+docs
+data/*.db
+data/*.sqlite
+data/*.sqlite3

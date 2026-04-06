@@ -1,0 +1,15 @@
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/*.sqlite
+data/*.sqlite3
+dist/
+server.out
+server.err
+.snapshots/
+.alpackages/
+Thumbs.db
+.DS_Store
+
+docs/personal-demo-notes-en.md
+docs/personal-demo-notes-he.md

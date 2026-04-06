@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio QA Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background-grid"></div>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <p class="eyebrow">AI Real-Estate Operations</p>
+          <h1>Portfolio QA Lab</h1>
+          <p class="brand-copy">
+            An Amiio-style demo for dashboards, workflows, compliance, and validation.
+          </p>
+        </div>
+
+        <nav class="nav">
+          <a href="#dashboard">Dashboard</a>
+          <a href="#assets">Asset Drilldown</a>
+          <a href="#documents">Documents</a>
+          <a href="#ai">AI Analyst</a>
+          <a href="#audit">QA Audit</a>
+          <a href="#qa-pack">QA Pack</a>
+        </nav>
+
+        <div class="sidebar-panel">
+          <p class="panel-label">Interview Pitch</p>
+          <p>
+            “I built a mini QA lab for an AI real-estate asset platform, covering
+            dashboard testing, API validation, SQL data checks, and document/AI
+            workflow testing.”
+          </p>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <section class="hero">
+          <div>
+            <p class="eyebrow">5 assets, 20 leases, 3 documents, and intentional defects</p>
+            <h2>Show the product and the QA system around it.</h2>
+          </div>
+          <div class="hero-actions">
+            <button class="chip-button" data-prompt="Which assets have leases expiring in 90 days?">Expiry risk</button>
+            <button class="chip-button" data-prompt="Why did NOI drop this quarter?">NOI driver</button>
+            <button class="chip-button" data-prompt="What are the top data quality issues?">QA summary</button>
+          </div>
+        </section>
+
+        <section id="dashboard" class="page-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Portfolio command center</p>
+              <h3>Dashboard</h3>
+            </div>
+            <p id="reporting-date" class="section-meta"></p>
+          </div>
+          <div id="summary-cards" class="summary-grid"></div>
+          <div class="two-column">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <p class="eyebrow">Asset performance</p>
+                  <h4>Occupancy & NOI</h4>
+                </div>
+              </div>
+              <div id="portfolio-bars" class="bars"></div>
+            </article>
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <p class="eyebrow">Near-term risk</p>
+                  <h4>Compliance alerts</h4>
+                </div>
+              </div>
+              <div id="alert-list" class="stack-list"></div>
+            </article>
+          </div>
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Rollover watch</p>
+                <h4>Leases expiring in 90 days</h4>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Asset</th>
+                    <th>Tenant</th>
+                    <th>Suite</th>
+                    <th>End date</th>
+                    <th>Days left</th>
+                  </tr>
+                </thead>
+                <tbody id="expiry-table"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section id="assets" class="page-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Asset-level QA</p>
+              <h3>Asset Drilldown</h3>
+            </div>
+          </div>
+          <div class="asset-layout">
+            <aside id="asset-list" class="asset-list"></aside>
+            <div id="asset-detail" class="asset-detail"></div>
+          </div>
+        </section>
+
+        <section id="documents" class="page-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Structured + unstructured data</p>
+              <h3>Document Workflow</h3>
+            </div>
+            <label class="upload-button">
+              Upload local PDF
+              <input id="document-upload" type="file" accept="application/pdf" hidden />
+            </label>
+          </div>
+          <div class="document-layout">
+            <aside id="document-list" class="document-list"></aside>
+            <div id="document-view" class="document-view"></div>
+          </div>
+        </section>
+
+        <section id="ai" class="page-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Grounded answer panel</p>
+              <h3>AI Analyst</h3>
+            </div>
+          </div>
+          <article class="card">
+            <form id="ai-form" class="ai-form">
+              <input id="ai-input" type="text" placeholder="Ask about expiring leases, NOI movement, compliance, or data quality" />
+              <button type="submit">Run query</button>
+            </form>
+            <div id="ai-result" class="ai-result"></div>
+          </article>
+        </section>
+
+        <section id="audit" class="page-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Validation layer</p>
+              <h3>QA Audit</h3>
+            </div>
+          </div>
+          <div class="two-column">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <p class="eyebrow">Intentional defects</p>
+                  <h4>Findings</h4>
+                </div>
+              </div>
+              <div id="audit-findings" class="stack-list"></div>
+            </article>
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <p class="eyebrow">SQL validation</p>
+                  <h4>Checks</h4>
+                </div>
+              </div>
+              <div id="sql-checks" class="stack-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="qa-pack" class="page-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">How to present it</p>
+              <h3>QA Pack</h3>
+            </div>
+          </div>
+          <div id="qa-pack-grid" class="summary-grid"></div>
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Polished examples</p>
+                <h4>Bug reports</h4>
+              </div>
+            </div>
+            <div id="bug-report-list" class="stack-list"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

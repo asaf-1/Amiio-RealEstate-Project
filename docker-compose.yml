@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    container_name: portfolio-qa-lab
+    ports:
+      - "3000:3000"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      DB_PATH: /app/data/portfolio.db
+    volumes:
+      - ./data:/app/data
